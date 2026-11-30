@@ -328,6 +328,23 @@ body{
  #mtPics,#mtLabs{flex:1 1 0}
  .mtc.lab{font-size:clamp(12px,2.2vh,18px)}
 }
+
+/* motion ideas inspired by Magic UI: blur-fade, shimmer button, word-rotate, light-rays */
+@keyframes bfade{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+.screen.on .title-box,.screen.on .plcard,.screen.on .cwintro,.screen.on #mtFb{animation:bfade .7s cubic-bezier(.2,.7,.2,1) backwards}
+.screen.on .mbtn{animation:bfade .6s cubic-bezier(.2,.7,.2,1) backwards}
+.screen.on .mbtn:nth-child(1){animation-delay:.10s}.screen.on .mbtn:nth-child(2){animation-delay:.18s}.screen.on .mbtn:nth-child(3){animation-delay:.26s}.screen.on .mbtn:nth-child(4){animation-delay:.34s}.screen.on .mbtn:nth-child(5){animation-delay:.42s}
+.screen.on .mtc,.screen.on .cwclue{animation:bfade .6s cubic-bezier(.2,.7,.2,1) backwards}
+.mbtn,.big-btn.go{position:relative;overflow:hidden}
+.mbtn::after,.big-btn.go::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.6s ease-in-out infinite}
+.mbtn:nth-child(2)::after{animation-delay:.5s}.mbtn:nth-child(3)::after{animation-delay:1s}.mbtn:nth-child(4)::after{animation-delay:1.5s}.mbtn:nth-child(5)::after{animation-delay:2s}
+@keyframes shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.title-box p.rot{font-weight:800;font-size:clamp(14px,3.1vh,26px)}
+.rot span{display:inline-block;color:var(--clay-d);transition:opacity .35s,filter .35s,transform .35s}
+.rot span.out{opacity:0;filter:blur(6px);transform:translateY(8px)}
+.rays{position:absolute;inset:-25% -15% auto -15%;height:130%;pointer-events:none;z-index:0;mix-blend-mode:soft-light;background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.55) 26%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 46%,rgba(255,255,255,.4) 53%,rgba(255,255,255,0) 61%,rgba(255,255,255,0) 72%,rgba(255,255,255,.3) 77%,rgba(255,255,255,0) 84%);animation:rays 10s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.55;transform:translateX(-3%) skewX(-3deg)}to{opacity:1;transform:translateX(3%) skewX(3deg)}}
+@media (prefers-reduced-motion:reduce){.screen.on .title-box,.screen.on .plcard,.screen.on .mbtn,.screen.on .mtc,.screen.on .cwintro,.screen.on .cwclue,.screen.on #mtFb,.mbtn::after,.big-btn.go::after,.rays{animation:none}}
 </style>
 </head>
 <body>
@@ -368,9 +385,11 @@ body{
 
 <!-- ================= HOME ================= -->
 <section id="home" class="screen on">
+  <div class="rays"></div>
   <div class="stage">
     <div class="title-box">
       <h1>مظاهر <span>الانتماء</span> والولاء للوطن</h1>
+      <p class="rot">من مظاهره: <span id="wr">الدفاع عن الوطن</span></p>
     </div>
     <div class="scene">
       <button class="big-btn go" id="startBtn"><svg><use href="#i-play"/></svg>الانتقال للدرس</button>
@@ -1024,6 +1043,10 @@ body{
   $("mtNext").onclick=function(){window.SCR("concept")};
   $("mtSnd").onclick=function(){soundOn=!soundOn;$("mtSndUse").setAttribute("href",soundOn?"#i-snd":"#i-mute")};
 })();
+</script>
+<script>
+(function(){var W=["الدفاع عن الوطن","العمل التطوعي","الاجتهاد في طلب العلم","الاهتمام بمنجزات الوطن","الالتزام بالأنظمة والقوانين"],i=0,e=document.getElementById("wr");
+setInterval(function(){if(!document.getElementById("home").classList.contains("on"))return;e.classList.add("out");setTimeout(function(){i=(i+1)%W.length;e.textContent=W[i];e.classList.remove("out")},380)},2400)})();
 </script>
 <script>
 document.getElementById("bBtn").onclick=function(){window.BEH_START()};
