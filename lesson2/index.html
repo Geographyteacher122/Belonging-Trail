@@ -1042,8 +1042,11 @@ body{background:#5bb6e8!important}
   function build(){
     sel=null;pairs=[];$("mtN").textContent=0;$("mtWin").style.display="none";$("mtLines").innerHTML="";
     var P=$("mtPics"),L=$("mtLabs");P.innerHTML="";L.innerHTML="";
-    shuffle(ITEMS).forEach(function(it){var d=document.createElement("button");d.className="mtc pic";d.dataset.k=it.k;d.innerHTML='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+it.t+'">'+ILL[it.k]+'</svg>';d.onclick=function(){tap(d)};P.appendChild(d)});
-    shuffle(ITEMS).forEach(function(it){var d=document.createElement("button");d.className="mtc lab";d.dataset.k=it.k;d.textContent=it.t;d.onclick=function(){tap(d)};L.appendChild(d)});
+    var PO=shuffle(ITEMS),LO,tries=0;
+    (function(){var n=PO.length;function bad(x){var k,sh,rv;for(k=0;k<n;k++)if(x[k].k===PO[k].k)return true;for(sh=1;sh<n;sh++){var all=true;for(k=0;k<n;k++)if(x[k].k!==PO[(k+sh)%n].k){all=false;break}if(all)return true}rv=true;for(k=0;k<n;k++)if(x[k].k!==PO[n-1-k].k){rv=false;break}return rv}
+    do{LO=shuffle(ITEMS);tries++}while(bad(LO)&&tries<500)})();
+    PO.forEach(function(it){var d=document.createElement("button");d.className="mtc pic";d.dataset.k=it.k;d.innerHTML='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+it.t+'">'+ILL[it.k]+'</svg>';d.onclick=function(){tap(d)};P.appendChild(d)});
+    LO.forEach(function(it){var d=document.createElement("button");d.className="mtc lab";d.dataset.k=it.k;d.textContent=it.t;d.onclick=function(){tap(d)};L.appendChild(d)});
     fb("المس الصورة ثم المس المظهر الذي يناسبها");
   }
   function tap(d){
